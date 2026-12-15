@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadFlow — Lead Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FFFFFF',
+            stone: '#F5F5F4',
+            obsidian: '#000000',
+            charcoal: '#171717',
+            graphite: '#525252',
+            hairline: '#E5E5E5',
+            crimson: '#991B1B',
+            'crimson-tint': '#FEE2E2',
+            emerald: '#065F46',
+            'emerald-tint': '#D1FAE5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=DM+Sans:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-obsidian font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Prada Masthead Navigation -->
+    <header class="bg-alabaster border-b border-hairline px-8 py-5 flex items-center justify-between gap-6">
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-7">
+        <a href="#" class="text-xs font-medium tracking-widest uppercase text-graphite hover:text-obsidian">Dashboard</a>
+        <a href="#" aria-current="page" class="text-xs font-bold tracking-widest uppercase text-obsidian border-b border-obsidian pb-0.5">Leads (48)</a>
+        <a href="#" class="text-xs font-medium tracking-widest uppercase text-graphite hover:text-obsidian">Industries</a>
+        <a href="#" class="text-xs font-medium tracking-widest uppercase text-graphite hover:text-obsidian">Follow-ups</a>
+      </nav>
+
+      <div class="text-center">
+        <span class="font-serif font-bold text-3xl tracking-widest uppercase text-obsidian block leading-none">LEADFLOW</span>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <span class="hidden sm:inline-block text-xs font-medium tracking-wider uppercase text-graphite">Admin · All Branches</span>
+        <a href="#" class="px-5 py-2.5 border border-obsidian text-obsidian text-xs font-bold tracking-widest uppercase hover:bg-obsidian hover:text-alabaster transition-colors">
+          Edit Lead
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1320px] w-full mx-auto px-8 py-12 flex flex-col gap-10">
+      <!-- Lead Dossier Header -->
+      <section class="border-b border-obsidian pb-8 flex flex-col gap-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-xs text-graphite">LEAD #LF-104 · PUNE CENTRAL · OWNER: ANANYA VERMA</span>
+            <h1 class="font-serif font-bold text-5xl text-obsidian leading-tight">Vikram Deshmukh</h1>
+            <p class="text-sm text-graphite">Home Loan · ₹45,00,000 · Partner Referral · +91 98201 44120</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1.5 bg-crimson-tint text-crimson text-xs font-bold tracking-widest uppercase">Follow-up Overdue</span>
+            <span class="px-3 py-1.5 bg-obsidian text-alabaster text-xs font-bold tracking-widest uppercase">Stage: Documents</span>
+          </div>
+        </div>
+
+        <!-- Stage Progression Bar (FR8-FR9) -->
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-px bg-hairline border border-hairline">
+          <div class="bg-stone p-3 flex items-center justify-between">
+            <span class="text-xs font-bold tracking-wider uppercase text-graphite">1. New</span>
+            <span class="material-symbols-outlined text-[16px] text-obsidian" aria-hidden="true">check</span>
+          </div>
+          <div class="bg-stone p-3 flex items-center justify-between">
+            <span class="text-xs font-bold tracking-wider uppercase text-graphite">2. Contacted</span>
+            <span class="material-symbols-outlined text-[16px] text-obsidian" aria-hidden="true">check</span>
+          </div>
+          <div class="bg-obsidian p-3 flex items-center justify-between">
+            <span class="text-xs font-bold tracking-wider uppercase text-alabaster">3. Documents</span>
+            <span class="font-mono text-xs text-alabaster">ACTIVE</span>
+          </div>
+          <div class="bg-alabaster p-3 flex items-center justify-between">
+            <span class="text-xs font-medium tracking-wider uppercase text-graphite">4. Applied</span>
+          </div>
+          <div class="bg-alabaster p-3 flex items-center justify-between">
+            <span class="text-xs font-medium tracking-wider uppercase text-emerald">5. Approved</span>
+          </div>
+          <div class="bg-alabaster p-3 flex items-center justify-between">
+            <span class="text-xs font-medium tracking-wider uppercase text-graphite">6. Rejected</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Detail Workspace -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left 5 Cols: Customer Profile & Document Checklist -->
+        <div class="lg:col-span-5 flex flex-col gap-10">
+          <!-- Customer Details -->
+          <article class="flex flex-col gap-4">
+            <h2 class="font-serif font-bold text-2xl text-obsidian border-b border-hairline pb-2">Customer Profile</h2>
+            <dl class="divide-y divide-hairline text-sm">
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-xs font-bold tracking-wider uppercase text-graphite">Phone</dt>
+                <dd class="font-mono text-obsidian">+91 98201 44120</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-xs font-bold tracking-wider uppercase text-graphite">Email</dt>
+                <dd class="text-obsidian">vikram.d@mail.in</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-xs font-bold tracking-wider uppercase text-graphite">Product</dt>
+                <dd class="text-obsidian">Home Loan</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-xs font-bold tracking-wider uppercase text-graphite">Amount</dt>
+                <dd class="font-mono tabular-nums text-obsidian">₹45,00,000.00</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-xs font-bold tracking-wider uppercase text-graphite">Assigned Agent</dt>
+                <dd class="text-obsidian">Ananya Verma (Pune Central)</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Document Checklist (FR12) -->
+          <article class="flex flex-col gap-4">
+            <div class="flex items-baseline justify-between border-b border-hairline pb-2">
+              <h2 class="font-serif font-bold text-2xl text-obsidian">Document Checklist</h2>
+              <span class="font-mono text-xs text-graphite">1 / 2 RECEIVED (FR12)</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="p-4 border border-obsidian bg-stone/40 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-emerald" aria-hidden="true">check_box</span>
+                  <div>
+                    <p class="text-sm font-bold text-obsidian">ID Proof (PAN / Aadhaar)</p>
+                    <p class="font-mono text-xs text-emerald">Verified · 10 Dec 2026</p>
+                  </div>
+                </div>
+                <button type="button" class="px-3 py-1 border border-hairline bg-alabaster text-xs font-bold tracking-wider uppercase text-graphite hover:border-obsidian hover:text-obsidian">Undo</button>
+              </div>
+
+              <div class="p-4 border border-hairline bg-alabaster flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-graphite" aria-hidden="true">check_box_outline_blank</span>
+                  <div>
+                    <p class="text-sm font-bold text-obsidian">Income Proof (3-mo Payslips)</p>
+                    <p class="font-mono text-xs text-crimson">Pending upload</p>
+                  </div>
+                </div>
+                <button type="button" class="px-3 py-1 bg-obsidian text-alabaster text-xs font-bold tracking-wider uppercase hover:bg-charcoal">Mark Received</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right 7 Cols: Follow-up Scheduling & Activity History -->
+        <div class="lg:col-span-7 flex flex-col gap-10">
+          <!-- Schedule / Log Follow-up Form (FR10-FR11) -->
+          <article class="border border-obsidian bg-alabaster p-7 flex flex-col gap-5">
+            <div class="flex items-baseline justify-between border-b border-hairline pb-2">
+              <h2 class="font-serif font-bold text-2xl text-obsidian">Schedule &amp; Log Follow-up</h2>
+              <span class="font-mono text-xs text-graphite">POST /lead/104/followup/</span>
+            </div>
+
+            <form action="#" method="post" class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="followup-note" class="text-xs font-bold tracking-widest uppercase text-obsidian">Follow-up Note *</label>
+                <textarea id="followup-note" rows="3" placeholder="Record call outcome or next step..." class="w-full px-4 py-3 bg-alabaster border border-obsidian text-sm text-obsidian placeholder:text-graphite/60 focus:outline-none rounded-none"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                <div class="flex flex-col gap-1.5">
+                  <label for="next-date" class="text-xs font-bold tracking-widest uppercase text-obsidian">Next Follow-up Date (Optional)</label>
+                  <input id="next-date" type="date" value="2026-12-16" class="w-full px-4 py-2.5 bg-alabaster border border-hairline text-sm font-mono text-obsidian focus:border-obsidian focus:outline-none rounded-none">
+                </div>
+                <button type="submit" class="w-full py-3 bg-obsidian text-alabaster text-xs font-bold tracking-widest uppercase hover:bg-charcoal transition-colors">
+                  Record Follow-up
+                </button>
+              </div>
+            </form>
+          </article>
+
+          <!-- Activity & Follow-up History -->
+          <article class="flex flex-col gap-4">
+            <div class="flex items-baseline justify-between border-b border-obsidian pb-2">
+              <h2 class="font-serif font-bold text-2xl text-obsidian">Activity &amp; Follow-up History</h2>
+              <span class="font-mono text-xs text-graphite">3 ENTRIES</span>
+            </div>
+
+            <ul class="divide-y divide-hairline">
+              <li class="py-5 flex flex-wrap items-start justify-between gap-4">
+                <div class="max-w-lg flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 bg-crimson-tint text-crimson text-xs font-bold tracking-wider uppercase">Due 12 Dec · Overdue</span>
+                    <span class="font-mono text-xs text-graphite">Logged by Ananya Verma</span>
+                  </div>
+                  <p class="text-sm text-obsidian mt-1">
+                    Requested Form-16 and last 3 months salary slips over call. Client promised upload by Friday.
+                  </p>
+                </div>
+                <button type="button" class="px-4 py-2 border border-obsidian text-xs font-bold tracking-widest uppercase text-obsidian hover:bg-obsidian hover:text-alabaster transition-colors">
+                  Mark Done
+                </button>
+              </li>
+
+              <li class="py-5 flex flex-wrap items-start justify-between gap-4">
+                <div class="max-w-lg flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 bg-emerald-tint text-emerald text-xs font-bold tracking-wider uppercase">Done · 10 Dec</span>
+                    <span class="font-mono text-xs text-graphite">Logged by Ananya Verma</span>
+                  </div>
+                  <p class="text-sm text-obsidian mt-1">
+                    ID proof (PAN &amp; Aadhaar) received and verified. Moved stage from Contacted to Documents.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-graphite">Completed</span>
+              </li>
+
+              <li class="py-5 flex flex-wrap items-start justify-between gap-4">
+                <div class="max-w-lg flex flex-col gap-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 bg-stone text-obsidian text-xs font-bold tracking-wider uppercase">Created · 08 Dec</span>
+                    <span class="font-mono text-xs text-graphite">Admin · Rajesh Kulkarni</span>
+                  </div>
+                  <p class="text-sm text-obsidian mt-1">
+                    Lead created under Finance pipeline (Pune Central branch) and assigned to Ananya Verma.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-graphite">System</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimalist Prada-Style Footer -->
+    <footer class="border-t border-hairline py-8 px-8 text-center flex flex-col items-center gap-2">
+      <span class="font-serif font-bold text-xl tracking-widest uppercase text-obsidian">LEADFLOW</span>
+      <p class="text-xs tracking-widest uppercase text-graphite">Django 5.2 · Bootstrap 5 · Supabase PostgreSQL · SRS v2.0</p>
+    </footer>
+  </div>
+
+
+</body></html>

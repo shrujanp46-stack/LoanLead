@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadFlow — Industry Setup</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FFFFFF',
+            stone: '#F5F5F4',
+            obsidian: '#000000',
+            charcoal: '#171717',
+            graphite: '#525252',
+            hairline: '#E5E5E5',
+            crimson: '#991B1B',
+            'crimson-tint': '#FEE2E2',
+            emerald: '#065F46',
+            'emerald-tint': '#D1FAE5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=DM+Sans:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-obsidian font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Prada Masthead Navigation -->
+    <header class="bg-alabaster border-b border-hairline px-8 py-5 flex items-center justify-between gap-6">
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-7">
+        <a href="#" class="text-xs font-medium tracking-widest uppercase text-graphite hover:text-obsidian">Dashboard</a>
+        <a href="#" class="text-xs font-medium tracking-widest uppercase text-graphite hover:text-obsidian">Leads (48)</a>
+        <a href="#" aria-current="page" class="text-xs font-bold tracking-widest uppercase text-obsidian border-b border-obsidian pb-0.5">Industries</a>
+        <a href="#" class="text-xs font-medium tracking-widest uppercase text-graphite hover:text-obsidian">Follow-ups</a>
+      </nav>
+
+      <div class="text-center">
+        <span class="font-serif font-bold text-3xl tracking-widest uppercase text-obsidian block leading-none">LEADFLOW</span>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <span class="hidden sm:inline-block text-xs font-medium tracking-wider uppercase text-graphite">Admin · All Branches</span>
+        <button type="button" class="px-5 py-2.5 bg-obsidian text-alabaster text-xs font-bold tracking-widest uppercase hover:bg-charcoal transition-colors">
+          + New Lead
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1320px] w-full mx-auto px-8 py-12 flex flex-col gap-10">
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-obsidian pb-6">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-bold tracking-widest uppercase text-graphite">ORGANISATION CONFIGURATION · FR3–FR4</span>
+          <h1 class="font-serif font-bold text-4xl text-obsidian leading-tight">Industry Setup</h1>
+          <p class="text-sm text-graphite max-w-2xl">
+            Select an industry preset to configure pipeline stages, product suggestions, and required document checklists across your CRM.
+          </p>
+        </div>
+        <span class="px-3 py-1.5 border border-hairline bg-stone text-xs font-mono text-obsidian">
+          apply_industry() · Admin Only
+        </span>
+      </div>
+
+      <!-- Organisation Name Input -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-hairline pb-8">
+        <div class="lg:col-span-4">
+          <label for="org-name" class="text-xs font-bold tracking-widest uppercase text-obsidian block">Organisation Name</label>
+          <p class="text-xs text-graphite mt-1">Displayed in header context and branch reports.</p>
+        </div>
+        <div class="lg:col-span-5">
+          <input id="org-name" type="text" value="Apex Capital Advisors" class="w-full px-4 py-3 bg-alabaster border border-obsidian text-sm text-obsidian focus:outline-none focus:ring-1 focus:ring-obsidian rounded-none">
+        </div>
+        <div class="lg:col-span-3 text-right">
+          <span class="inline-block px-3 py-1 bg-stone border border-hairline text-xs font-mono text-graphite">
+            Setting.industry_locked = False
+          </span>
+        </div>
+      </section>
+
+      <!-- 3-Column Industry Selection Grid -->
+      <section aria-label="Industry presets" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <!-- Card 1: Finance (Selected) -->
+        <article class="border-2 border-obsidian bg-alabaster p-7 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-5">
+            <div class="flex items-center justify-between border-b border-hairline pb-4">
+              <span class="text-xs font-bold tracking-widest uppercase text-obsidian">01 · Selected</span>
+              <span class="px-2.5 py-0.5 bg-obsidian text-alabaster text-xs font-bold tracking-wider uppercase">Active</span>
+            </div>
+
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-obsidian">Finance</h2>
+              <p class="text-xs text-graphite mt-1">Loan agents, DSAs, insurance advisors, and small lenders.</p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-bold tracking-wider uppercase text-graphite">Pipeline Stages (6)</span>
+              <p class="font-mono text-xs text-obsidian leading-relaxed">
+                New → Contacted → Documents → Applied → Approved (Won) / Rejected (Lost)
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-hairline">
+              <span class="text-xs font-bold tracking-wider uppercase text-graphite">Document Checklist</span>
+              <ul class="text-xs text-obsidian flex flex-col gap-1.5">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>ID Proof (PAN / Aadhaar)</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>Income Proof (Payslips / ITR)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <button type="button" class="w-full py-3 bg-obsidian text-alabaster text-xs font-bold tracking-widest uppercase">
+            Selected Industry
+          </button>
+        </article>
+
+        <!-- Card 2: Education -->
+        <article class="border border-hairline bg-alabaster p-7 flex flex-col justify-between gap-6 hover:border-obsidian transition-colors">
+          <div class="flex flex-col gap-5">
+            <div class="flex items-center justify-between border-b border-hairline pb-4">
+              <span class="text-xs font-bold tracking-widest uppercase text-graphite">02 · Preset</span>
+              <span class="text-xs font-mono text-graphite">EDUCATION</span>
+            </div>
+
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-obsidian">Education</h2>
+              <p class="text-xs text-graphite mt-1">Colleges, coaching centres, and training institutes.</p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-bold tracking-wider uppercase text-graphite">Pipeline Stages (5)</span>
+              <p class="font-mono text-xs text-obsidian leading-relaxed">
+                Enquiry → Counselling → Applied → Enrolled (Won) / Dropped (Lost)
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-hairline">
+              <span class="text-xs font-bold tracking-wider uppercase text-graphite">Document Checklist</span>
+              <ul class="text-xs text-obsidian flex flex-col gap-1.5">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>Academic Marksheets</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>Student ID Proof</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <button type="button" class="w-full py-3 border border-obsidian bg-alabaster text-obsidian text-xs font-bold tracking-widest uppercase hover:bg-obsidian hover:text-alabaster transition-colors">
+            Select Education
+          </button>
+        </article>
+
+        <!-- Card 3: Healthcare -->
+        <article class="border border-hairline bg-alabaster p-7 flex flex-col justify-between gap-6 hover:border-obsidian transition-colors">
+          <div class="flex flex-col gap-5">
+            <div class="flex items-center justify-between border-b border-hairline pb-4">
+              <span class="text-xs font-bold tracking-widest uppercase text-graphite">03 · Preset</span>
+              <span class="text-xs font-mono text-graphite">HEALTHCARE</span>
+            </div>
+
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-obsidian">Healthcare</h2>
+              <p class="text-xs text-graphite mt-1">Clinics, diagnostic centres, and specialty hospitals.</p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-bold tracking-wider uppercase text-graphite">Pipeline Stages (5)</span>
+              <p class="font-mono text-xs text-obsidian leading-relaxed">
+                Enquiry → Appointment Booked → Visited → Follow-up Done (Won) / Not Interested (Lost)
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-hairline">
+              <span class="text-xs font-bold tracking-wider uppercase text-graphite">Document Checklist</span>
+              <ul class="text-xs text-obsidian flex flex-col gap-1.5">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>Previous Diagnostic Reports</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>Doctor Prescriptions</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <button type="button" class="w-full py-3 border border-obsidian bg-alabaster text-obsidian text-xs font-bold tracking-widest uppercase hover:bg-obsidian hover:text-alabaster transition-colors">
+            Select Healthcare
+          </button>
+        </article>
+      </section>
+
+      <!-- Save Bar -->
+      <div class="border-t border-obsidian pt-6 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-xs text-graphite">
+          Note: Industry selection locks automatically once the first lead record is created (FR4).
+        </p>
+        <button type="button" class="px-8 py-3.5 bg-obsidian text-alabaster text-xs font-bold tracking-widest uppercase hover:bg-charcoal transition-colors">
+          Save Industry Configuration
+        </button>
+      </div>
+    </main>
+
+    <!-- Minimalist Prada-Style Footer -->
+    <footer class="border-t border-hairline py-8 px-8 text-center flex flex-col items-center gap-2">
+      <span class="font-serif font-bold text-xl tracking-widest uppercase text-obsidian">LEADFLOW</span>
+      <p class="text-xs tracking-widest uppercase text-graphite">Django 5.2 · Bootstrap 5 · Supabase PostgreSQL · SRS v2.0</p>
+    </footer>
+  </div>
+
+
+</body></html>

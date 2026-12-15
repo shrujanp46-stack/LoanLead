@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadFlow — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FFFFFF',
+            stone: '#F5F5F4',
+            obsidian: '#000000',
+            charcoal: '#171717',
+            graphite: '#525252',
+            hairline: '#E5E5E5',
+            crimson: '#991B1B',
+            'crimson-tint': '#FEE2E2',
+            emerald: '#065F46',
+            'emerald-tint': '#D1FAE5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=DM+Sans:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-obsidian font-sans antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Architectural Campaign Column -->
+    <aside class="lg:col-span-6 relative bg-obsidian min-h-[320px] lg:min-h-[1024px] overflow-hidden flex flex-col justify-between p-10" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlqnjwIKQHEHrZhA1e3OEX-vGaivie12GEM-Ih88W74lFPaQ06t8BDgpBz615mz9jDe461RTZAY9O40c5cE5BgCVuo-RcrcQhaIuLR6vpMYgr-Af3YuoRG9WsE8UgVv-MOLqp9oA1uCbIzVSpNK0t9YulAnx1bksjq4q8OdrTjKChX6G7hOufiRxKoP9NPegGadXjSrmL2K9DBwAc_tfNFki8Xk_udhnQC-Hf83xDTsFQhVLwHHUivQTi-zfjumSLnYA" alt="Minimalist Milanese architectural gallery" class="absolute inset-0 w-full h-full object-cover object-center opacity-75">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/60"></div>
+
+      <div class="relative z-10 flex items-center justify-between">
+        <span class="font-serif font-bold text-2xl tracking-widest uppercase text-alabaster">LEADFLOW</span>
+        <span class="text-xs font-bold tracking-widest uppercase text-stone/80">SRS v2.0</span>
+      </div>
+
+      <div class="relative z-10 max-w-md flex flex-col gap-4">
+        <span class="text-xs font-bold tracking-widest uppercase text-stone/80">CONFIGURABLE ENTERPRISE CRM</span>
+        <h2 class="font-serif font-semibold text-4xl text-alabaster leading-tight">
+          Structured Enquiries. Measured Conversion.
+        </h2>
+        <p class="text-sm text-stone/90 leading-relaxed">
+          Tailored for Finance, Education, and Healthcare teams with role-scoped branch visibility across Admin, Manager, and Agent accounts.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Stark Editorial Sign-In Column -->
+    <main class="lg:col-span-6 bg-alabaster flex flex-col justify-between p-8 sm:p-14">
+      <div class="flex items-center justify-between border-b border-hairline pb-4">
+        <span class="text-xs font-bold tracking-widest uppercase text-graphite">AUTHENTICATION</span>
+        <span class="font-mono text-xs text-graphite">DJANGO LOGINVIEW · CSRF PROTECTED</span>
+      </div>
+
+      <div class="w-full max-w-md mx-auto py-12 flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <h1 class="font-serif font-bold text-4xl text-obsidian leading-tight">Sign In</h1>
+          <p class="text-sm text-graphite">Enter your LeadFlow credentials to access your branch workspace.</p>
+        </div>
+
+        <form action="#" method="post" class="flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <label for="username" class="text-xs font-bold tracking-widest uppercase text-obsidian">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="rajesh.kulkarni" class="w-full px-4 py-3 bg-alabaster border border-obsidian text-sm text-obsidian placeholder:text-graphite/60 focus:outline-none focus:ring-1 focus:ring-obsidian rounded-none">
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <label for="password" class="text-xs font-bold tracking-widest uppercase text-obsidian">Password</label>
+              <span class="text-xs text-graphite">Admin-managed reset</span>
+            </div>
+            <div class="relative">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••••••" class="w-full px-4 py-3 pr-11 bg-alabaster border border-obsidian text-sm text-obsidian placeholder:text-graphite/60 focus:outline-none focus:ring-1 focus:ring-obsidian rounded-none">
+              <button type="button" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-graphite hover:text-obsidian">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-obsidian text-alabaster text-xs font-bold tracking-widest uppercase hover:bg-charcoal transition-colors">
+            Sign In to Workspace
+          </button>
+        </form>
+
+        <!-- Role Visibility Summary -->
+        <div class="border border-hairline bg-stone/50 p-5 flex flex-col gap-3">
+          <span class="text-xs font-bold tracking-widest uppercase text-obsidian">Role-Scoped Access (FR13)</span>
+          <div class="grid grid-cols-3 gap-3 text-xs">
+            <div class="border-l border-obsidian pl-3">
+              <p class="font-bold text-obsidian">Admin</p>
+              <p class="text-graphite">All branches &amp; setup</p>
+            </div>
+            <div class="border-l border-hairline pl-3">
+              <p class="font-bold text-obsidian">Manager</p>
+              <p class="text-graphite">Own branch &amp; assign</p>
+            </div>
+            <div class="border-l border-hairline pl-3">
+              <p class="font-bold text-obsidian">Agent</p>
+              <p class="text-graphite">Assigned leads only</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-t border-hairline pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-graphite">
+        <span class="tracking-widest uppercase">LEADFLOW</span>
+        <span class="font-mono">Django 5.2 · Supabase PostgreSQL</span>
+      </footer>
+    </main>
+  </div>
+
+
+</body></html>

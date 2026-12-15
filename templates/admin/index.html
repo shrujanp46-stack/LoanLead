@@ -1,0 +1,197 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}LeadFlow | Control Centre{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="lf-dashboard">
+
+    <!-- Welcome Banner -->
+    <section class="lf-welcome">
+        <div>
+            <span class="lf-label">LEADFLOW / CONTROL CENTRE</span>
+
+            <h1>Welcome back, {{ request.user.username }}</h1>
+
+            <p>Manage your business. Monitor performance. Drive growth.</p>
+        </div>
+
+        <a href="{% url 'admin:crm_lead_add' %}" class="lf-button">
+            + Create Lead
+        </a>
+    </section>
+
+    <!-- Dashboard Statistics -->
+    <section class="lf-stats">
+
+        <div class="lf-card">
+            <span class="lf-card-label">TOTAL LEADS</span>
+            <h2>{{ total_leads }}</h2>
+            <p>Customer enquiries</p>
+            <a href="{% url 'admin:crm_lead_changelist' %}">
+                View leads &rarr;
+            </a>
+        </div>
+
+        <div class="lf-card">
+            <span class="lf-card-label">TOTAL USERS</span>
+            <h2>{{ total_users }}</h2>
+            <p>Registered team members</p>
+            <a href="{% url 'admin:auth_user_changelist' %}">
+                Manage users &rarr;
+            </a>
+        </div>
+
+        <div class="lf-card">
+            <span class="lf-card-label">ACTIVE INDUSTRIES</span>
+            <h2>{{ active_industries }}</h2>
+            <p>Configured business sectors</p>
+            <a href="{% url 'admin:crm_industry_changelist' %}">
+                View industries &rarr;
+            </a>
+        </div>
+
+        <div class="lf-card">
+            <span class="lf-card-label">ACTIVE BRANCHES</span>
+            <h2>{{ active_branches }}</h2>
+            <p>Operational locations</p>
+            <a href="{% url 'admin:crm_branch_changelist' %}">
+                View branches &rarr;
+            </a>
+        </div>
+
+        <div class="lf-card">
+            <span class="lf-card-label">PENDING FOLLOW-UPS</span>
+            <h2>{{ pending_followups }}</h2>
+            <p>Actions requiring attention</p>
+            <a href="{% url 'admin:crm_followup_changelist' %}">
+                View follow-ups &rarr;
+            </a>
+        </div>
+
+        <div class="lf-card">
+            <span class="lf-card-label">VERIFIED DOCUMENTS</span>
+            <h2>{{ verified_documents }}</h2>
+            <p>Successfully verified</p>
+            <a href="{% url 'admin:crm_documentchecklist_changelist' %}">
+                View documents &rarr;
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="lf-panel">
+
+        <div class="lf-section-header">
+            <h2>Quick Actions</h2>
+            <p>Manage your CRM operations</p>
+        </div>
+
+        <div class="lf-actions">
+
+            <a href="{% url 'admin:crm_lead_add' %}">
+                + New Lead
+            </a>
+
+            <a href="{% url 'admin:auth_user_add' %}">
+                + New User
+            </a>
+
+            <a href="{% url 'admin:crm_industry_add' %}">
+                + New Industry
+            </a>
+
+            <a href="{% url 'admin:crm_branch_add' %}">
+                + New Branch
+            </a>
+
+            <a href="{% url 'admin:crm_followup_add' %}">
+                + Schedule Follow-up
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Recent Leads -->
+    <section class="lf-panel">
+
+        <div class="lf-section-header">
+            <h2>Recent Leads</h2>
+
+            <a href="{% url 'admin:crm_lead_changelist' %}">
+                View all leads &rarr;
+            </a>
+        </div>
+
+        <div class="lf-table-wrapper">
+
+            <table class="lf-table">
+
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Industry</th>
+                        <th>Branch</th>
+                        <th>Stage</th>
+                        <th>Assigned To</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for lead in recent_leads %}
+
+                    <tr>
+                        <td>{{ lead.full_name }}</td>
+                        <td>{{ lead.industry.name }}</td>
+                        <td>{{ lead.branch.name }}</td>
+
+                        <td>
+                            <span class="lf-badge">
+                                {{ lead.stage.name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ lead.assigned_to.username|default:'Unassigned' }}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'admin:crm_lead_change' lead.pk %}">
+                                View &rarr;
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">No leads available yet.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer class="lf-footer">
+        LEADFLOW &bull; ADMIN CONTROL CENTRE
+    </footer>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>LeadFlow — Lead Details</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f5f5f4;
+            font-family: 'DM Sans', sans-serif;
+            color: black;
+        }
+
+        h1, h2, .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+        }
+
+        .brand {
+            font-size: 32px;
+            letter-spacing: 5px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            font-weight: 700;
+        }
+
+        .btn, .badge {
+            border-radius: 0;
+        }
+
+        .btn-dark {
+            background: black;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="bg-white border-bottom p-4">
+
+        <div class="container d-flex flex-wrap
+                    justify-content-between align-items-center gap-3">
+
+            <a href="{% url 'crm:dashboard' %}"
+               class="text-dark text-decoration-none">
+                Dashboard
+            </a>
+
+            <span class="brand">LEADFLOW</span>
+
+            <a href="{% url 'crm:lead_management' %}"
+               class="btn btn-outline-dark">
+                Back to Leads
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="container py-5">
+
+        <div class="d-flex flex-wrap justify-content-between
+                    align-items-center gap-3 mb-4">
+
+            <div>
+
+                <p class="label">Lead #{{ lead.pk }}</p>
+
+                <h1 class="display-5">
+                    {{ lead.full_name }}
+                </h1>
+
+                <span class="badge bg-dark">
+                    {{ lead.stage.name }}
+                </span>
+
+            </div>
+
+            <a href="{% url 'crm:lead_edit' lead.pk %}"
+               class="btn btn-dark px-4">
+                Edit Lead
+            </a>
+
+        </div>
+
+
+        <!-- Lead Information -->
+
+        <section class="panel">
+
+            <h2>Lead Information</h2>
+
+            <hr>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="label">Full Name</div>
+                    {{ lead.full_name }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Email</div>
+                    {{ lead.email|default:"Not provided" }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Phone</div>
+                    {{ lead.phone }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Industry</div>
+                    {{ lead.industry.name }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Branch</div>
+                    {{ lead.branch.name }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Pipeline Stage</div>
+                    {{ lead.stage.name }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Assigned Agent</div>
+                    {{ lead.assigned_to|default:"Unassigned" }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Source</div>
+                    {{ lead.source|default:"Not specified" }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Created By</div>
+                    {{ lead.created_by.username }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Created At</div>
+                    {{ lead.created_at|date:"d M Y, H:i" }}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="label">Last Updated</div>
+                    {{ lead.updated_at|date:"d M Y, H:i" }}
+                </div>
+
+                <div class="col-12">
+                    <div class="label">Notes</div>
+                    {{ lead.notes|default:"No notes"|linebreaksbr }}
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Follow-ups -->
+
+        <section class="panel">
+
+            <h2>Follow-up History</h2>
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Scheduled Date</th>
+                            <th>Assigned To</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in followups %}
+
+                            <tr>
+                                <td>{{ item.scheduled_at|date:"d M Y, H:i" }}</td>
+                                <td>{{ item.assigned_to }}</td>
+                                <td>{{ item.get_status_display }}</td>
+                                <td>{{ item.notes }}</td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="4" class="text-secondary">
+                                    No follow-ups scheduled.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Documents -->
+
+        <section class="panel">
+
+            <h2>Document Checklist</h2>
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Required</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for document in documents %}
+
+                            <tr>
+                                <td>{{ document.document_name }}</td>
+                                <td>{{ document.is_required|yesno:"Yes,No" }}</td>
+                                <td>{{ document.get_status_display }}</td>
+                                <td>{{ document.remarks }}</td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="4" class="text-secondary">
+                                    No documents added.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Audit Logs -->
+
+        <section class="panel">
+
+            <h2>Activity Timeline</h2>
+
+            <hr>
+
+            {% for activity in activities %}
+
+                <div class="border-bottom py-3">
+
+                    <strong>{{ activity.action }}</strong>
+
+                    <p class="mb-1">
+                        {{ activity.description }}
+                    </p>
+
+                    <small class="text-secondary">
+
+                        {{ activity.performed_by|default:"System" }}
+                        ·
+                        {{ activity.created_at|date:"d M Y, H:i" }}
+
+                    </small>
+
+                </div>
+
+            {% empty %}
+
+                <p class="text-secondary">
+                    No activities recorded.
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="text-center text-secondary small py-4">
+        LEADFLOW · Django · Supabase PostgreSQL
+    </footer>
+
+</body>
+
+</html>

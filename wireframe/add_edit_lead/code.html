@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadFlow — Add / Edit Lead</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FFFFFF',
+            stone: '#F5F5F4',
+            obsidian: '#000000',
+            charcoal: '#171717',
+            graphite: '#525252',
+            hairline: '#E5E5E5',
+            crimson: '#991B1B',
+            'crimson-tint': '#FEE2E2',
+            emerald: '#065F46',
+            'emerald-tint': '#D1FAE5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=DM+Sans:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-obsidian font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Prada Masthead Navigation -->
+    <header class="bg-alabaster border-b border-hairline px-8 py-5 flex items-center justify-between gap-6">
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-7">
+        <a href="#" class="text-xs font-medium tracking-widest uppercase text-graphite hover:text-obsidian">Dashboard</a>
+        <a href="#" aria-current="page" class="text-xs font-bold tracking-widest uppercase text-obsidian border-b border-obsidian pb-0.5">Leads (48)</a>
+        <a href="#" class="text-xs font-medium tracking-widest uppercase text-graphite hover:text-obsidian">Industries</a>
+        <a href="#" class="text-xs font-medium tracking-widest uppercase text-graphite hover:text-obsidian">Follow-ups</a>
+      </nav>
+
+      <div class="text-center">
+        <span class="font-serif font-bold text-3xl tracking-widest uppercase text-obsidian block leading-none">LEADFLOW</span>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <span class="hidden sm:inline-block text-xs font-medium tracking-wider uppercase text-graphite">Admin · All Branches</span>
+        <a href="#" class="px-5 py-2.5 border border-obsidian text-obsidian text-xs font-bold tracking-widest uppercase hover:bg-obsidian hover:text-alabaster transition-colors">
+          Back to Leads
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1160px] w-full mx-auto px-8 py-12 flex flex-col gap-10">
+      <!-- Form Header -->
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-obsidian pb-6">
+        <div class="flex flex-col gap-1.5">
+          <span class="text-xs font-bold tracking-widest uppercase text-graphite">LEADFORM · FINANCE INDUSTRY</span>
+          <h1 class="font-serif font-bold text-4xl text-obsidian leading-tight">Add / Edit Lead</h1>
+        </div>
+        <span class="px-3 py-1.5 border border-hairline bg-stone text-xs font-mono text-obsidian">
+          Auto-generates Document Checklist (FR12)
+        </span>
+      </div>
+
+      <!-- Two-Column Editorial Form -->
+      <form action="#" method="post" class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Left 7 Cols: Customer Information & Industry Fields -->
+        <div class="lg:col-span-7 flex flex-col gap-8">
+          <section class="flex flex-col gap-5">
+            <h2 class="font-serif font-bold text-2xl text-obsidian border-b border-hairline pb-2">Customer Information</h2>
+
+            <div class="flex flex-col gap-2">
+              <label for="lead-name" class="text-xs font-bold tracking-widest uppercase text-obsidian">Full Name *</label>
+              <input id="lead-name" type="text" value="Vikram Deshmukh" class="w-full px-4 py-3 bg-alabaster border border-obsidian text-sm text-obsidian focus:outline-none rounded-none">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-2">
+                <label for="lead-phone" class="text-xs font-bold tracking-widest uppercase text-obsidian">Phone Number *</label>
+                <input id="lead-phone" type="tel" value="+91 98201 44120" class="w-full px-4 py-3 bg-alabaster border border-hairline text-sm font-mono text-obsidian focus:border-obsidian focus:outline-none rounded-none">
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="lead-email" class="text-xs font-bold tracking-widest uppercase text-obsidian">Email Address</label>
+                <input id="lead-email" type="email" value="vikram.d@mail.in" class="w-full px-4 py-3 bg-alabaster border border-hairline text-sm text-obsidian focus:border-obsidian focus:outline-none rounded-none">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="lead-source" class="text-xs font-bold tracking-widest uppercase text-obsidian">Enquiry Source</label>
+              <select id="lead-source" class="w-full px-4 py-3 bg-alabaster border border-hairline text-sm text-obsidian focus:border-obsidian focus:outline-none rounded-none">
+                <option>Partner Referral</option>
+                <option>Website Enquiry</option>
+                <option>Walk-in</option>
+                <option>Phone Call</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-5 pt-2">
+            <h2 class="font-serif font-bold text-2xl text-obsidian border-b border-hairline pb-2">Industry-Specific Fields (Finance)</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-2">
+                <label for="lead-product" class="text-xs font-bold tracking-widest uppercase text-obsidian">Loan / Policy Type</label>
+                <select id="lead-product" class="w-full px-4 py-3 bg-alabaster border border-hairline text-sm text-obsidian focus:border-obsidian focus:outline-none rounded-none">
+                  <option>Home Loan</option>
+                  <option>Business Loan</option>
+                  <option>Personal Loan</option>
+                  <option>Education Loan</option>
+                  <option>Term Insurance</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="lead-amount" class="text-xs font-bold tracking-widest uppercase text-obsidian">Requested Amount (₹)</label>
+                <input id="lead-amount" type="text" value="4500000.00" class="w-full px-4 py-3 bg-alabaster border border-hairline text-sm font-mono tabular-nums text-obsidian focus:border-obsidian focus:outline-none rounded-none">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="lead-notes" class="text-xs font-bold tracking-widest uppercase text-obsidian">Initial Notes</label>
+              <textarea id="lead-notes" rows="4" class="w-full px-4 py-3 bg-alabaster border border-hairline text-sm text-obsidian focus:border-obsidian focus:outline-none rounded-none">Salaried applicant with 8 years tenure. Looking for 20-year tenure home loan transfer.</textarea>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right 5 Cols: Pipeline Stage & Role-Aware Assignment -->
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="border border-obsidian bg-alabaster p-7 flex flex-col gap-6">
+            <h2 class="font-serif font-bold text-2xl text-obsidian border-b border-hairline pb-2">Pipeline &amp; Assignment</h2>
+
+            <div class="flex flex-col gap-2">
+              <label for="lead-stage" class="text-xs font-bold tracking-widest uppercase text-obsidian">Pipeline Stage</label>
+              <select id="lead-stage" class="w-full px-4 py-3 bg-alabaster border border-obsidian text-sm text-obsidian focus:outline-none rounded-none">
+                <option>New (Open)</option>
+                <option>Contacted (Open)</option>
+                <option selected>Documents (Open)</option>
+                <option>Applied (Open)</option>
+                <option>Approved (Won)</option>
+                <option>Rejected (Lost)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="lead-branch" class="text-xs font-bold tracking-widest uppercase text-obsidian">Branch</label>
+              <select id="lead-branch" class="w-full px-4 py-3 bg-alabaster border border-hairline text-sm text-obsidian focus:border-obsidian focus:outline-none rounded-none">
+                <option>Pune Central</option>
+                <option>Mumbai West</option>
+                <option>Nashik</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="lead-assignee" class="text-xs font-bold tracking-widest uppercase text-obsidian">Assigned Agent</label>
+              <select id="lead-assignee" class="w-full px-4 py-3 bg-alabaster border border-hairline text-sm text-obsidian focus:border-obsidian focus:outline-none rounded-none">
+                <option>Ananya Verma (Pune Central)</option>
+                <option>Kavita Joshi (Pune Central)</option>
+                <option>Rohan Mehta (Mumbai West)</option>
+                <option>Deepak Rao (Nashik)</option>
+              </select>
+            </div>
+
+            <div class="bg-stone p-4 border border-hairline text-xs text-graphite flex flex-col gap-1.5">
+              <span class="font-bold tracking-wider uppercase text-obsidian">Role-Aware Field Rules (FR13–FR16)</span>
+              <p>Admin: selects any branch and agent.</p>
+              <p>Manager: assigns within own branch.</p>
+              <p>Agent: new leads auto-assigned to self.</p>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-2">
+              <button type="submit" class="w-full py-3.5 bg-obsidian text-alabaster text-xs font-bold tracking-widest uppercase hover:bg-charcoal transition-colors">
+                Save Lead Record
+              </button>
+              <button type="button" class="w-full py-3 border border-hairline text-graphite text-xs font-bold tracking-widest uppercase hover:border-obsidian hover:text-obsidian transition-colors">
+                Cancel
+              </button>
+            </div>
+          </div>
+        </aside>
+      </form>
+    </main>
+
+    <!-- Minimalist Prada-Style Footer -->
+    <footer class="border-t border-hairline py-8 px-8 text-center flex flex-col items-center gap-2">
+      <span class="font-serif font-bold text-xl tracking-widest uppercase text-obsidian">LEADFLOW</span>
+      <p class="text-xs tracking-widest uppercase text-graphite">Django 5.2 · Bootstrap 5 · Supabase PostgreSQL · SRS v2.0</p>
+    </footer>
+  </div>
+
+
+</body></html>

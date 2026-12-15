@@ -1,0 +1,132 @@
+/* LeadFlow Admin Theme */
+
+:root,
+html[data-theme='light'],
+html[data-theme='dark'] {
+    --primary: #171717;
+    --secondary: #000000;
+    --accent: #ffffff;
+    --primary-fg: #ffffff;
+
+    --body-fg: #171717;
+    --body-bg: #f7f7f7;
+    --body-quiet-color: #666666;
+    --body-loud-color: #000000;
+
+    --header-color: #ffffff;
+    --header-branding-color: #ffffff;
+    --header-bg: #000000;
+    --header-link-color: #ffffff;
+
+    --breadcrumbs-bg: #222222;
+    --breadcrumbs-fg: #cccccc;
+
+    --link-fg: #222222;
+    --link-hover-color: #777777;
+
+    --hairline-color: #e5e5e5;
+    --border-color: #dddddd;
+    --darkened-bg: #eeeeee;
+    --selected-bg: #e5e5e5;
+    --selected-row: #f0f0f0;
+
+    --button-bg: #171717;
+    --button-hover-bg: #444444;
+    --default-button-bg: #000000;
+    --default-button-hover-bg: #333333;
+}
+
+/* Typography */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header */
+
+#header {
+    padding: 22px 40px;
+    border-bottom: 1px solid #333333;
+}
+
+.leadflow-brand a {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    letter-spacing: 7px;
+    font-weight: 500;
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+.leadflow-brand span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #bbbbbb;
+    margin-top: 8px;
+}
+
+/* Main Content */
+
+#content {
+    padding: 35px;
+}
+
+.module {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 0;
+    margin-bottom: 25px;
+}
+
+.module h2,
+.module caption {
+    background: #171717;
+    color: #ffffff;
+    padding: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Buttons */
+
+.button,
+input[type='submit'],
+input[type='button'],
+.submit-row input {
+    border-radius: 0;
+    padding: 12px 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Form Fields */
+
+input,
+select,
+textarea {
+    border-radius: 0 !important;
+}
+
+/* Sidebar */
+
+#nav-sidebar {
+    background: #ffffff;
+}
+
+#nav-sidebar .current-model {
+    background: #e5e5e5;
+}
+
+/* Breadcrumbs */
+
+div.breadcrumbs {
+    padding: 15px 40px;
+}
+
+/* Login Page */
+
+.login #container {
+    border-radius: 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
