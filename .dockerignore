@@ -1,0 +1,16 @@
+.venv/
+venv/
+.git/
+.github/
+.env
+.env.*
+__pycache__/
+**/__pycache__/
+*.pyc
+*.log
+db.sqlite3
+staticfiles/
+media/
+wireframe/
+.vscode/
+.idea/
