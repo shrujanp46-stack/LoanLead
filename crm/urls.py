@@ -6,14 +6,14 @@ app_name = 'crm'
 
 urlpatterns = [
 
-    path(
-        'login/',
-        LoginView.as_view(
-            template_name='crm/login.html',
-            redirect_authenticated_user=True
-        ),
-        name='login'
+   path(
+    'login/',
+    LoginView.as_view(
+        template_name='crm/login.html',
+        redirect_authenticated_user=False
     ),
+    name='login'
+),
 
     path(
         'logout/',
